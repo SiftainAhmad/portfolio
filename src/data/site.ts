@@ -16,8 +16,8 @@ export const site = {
 
 export const nav = [
   { label: 'Auction Room', href: '/projects/ipl-auction' },
-  { label: 'Work', href: '/#work' },
-  { label: 'How I design', href: '/#principles' },
-  { label: 'Background', href: '/#background' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Work', href: '/work' },
+  { label: 'How I design', href: '/principles' },
+  { label: 'Background', href: '/background' },
+  { label: 'Contact', href: '/contact' },
 ];

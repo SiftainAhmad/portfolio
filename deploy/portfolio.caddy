@@ -8,8 +8,7 @@ siftainahmad.com {
 	encode zstd gzip
 	root * /etc/caddy/sites/dist
 
-	redir /work /#work
-	redir /projects /#own
+	redir /projects /projects/ipl-auction
 	redir /resume /SiftainAhmad_Resume.pdf
 
 	header {

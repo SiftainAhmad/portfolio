@@ -13,9 +13,11 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  section?: string; // the home page opened at this section
 }
-const { title, description, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/'), site.url).href;
+const { title, description, noindex = false, section } = Astro.props;
+// Section addresses show the home page, so search engines are pointed to that.
+const canonical = section ? `${site.url}/` : new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/'), site.url).href;
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -47,7 +49,7 @@ const person = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
     <Analytics />
   </head>
-  <body>
+  <body data-open={section}>
     <a class="skip" href="#main">Skip to content</a>
     <Nav />
     <main id="main"><slot /></main>

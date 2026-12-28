@@ -19,6 +19,7 @@ h2 { font-size: clamp(31px, 4.2vw, 48px); max-width: 22ch; }
 h3 { font-size: 24px; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+section:focus { outline: none; }
 .skip { position: absolute; left: 16px; top: -60px; z-index: 60; background: var(--gold); padding: 10px 16px; border-radius: 6px; }
 .skip:focus { top: 10px; }
 

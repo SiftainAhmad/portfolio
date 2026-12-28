@@ -1,0 +1,9 @@
+---
+// /work, /principles, /background and /contact: the home page, opened at that section.
+import Home from '../components/Home.astro';
+import { sections } from '../data/sections.mjs';
+
+export const getStaticPaths = () => sections.map((section) => ({ params: { section } }));
+---
+
+<Home section={Astro.params.section} />
