@@ -1,0 +1,22 @@
+---
+// Every important link goes through here, so every one is counted.
+// `event` is what was clicked and `from` is where on the site, e.g. "auction-play" from "hero".
+interface Props {
+  href: string;
+  event: string;
+  from: string;
+  kind?: 'solid' | 'ghost' | 'text';
+}
+const { href, event, from, kind = 'solid' } = Astro.props;
+const external = href.startsWith('http');
+const newTab = external || href.endsWith('.pdf');
+---
+
+<a
+  class:list={kind === 'text' ? 'textlink' : ['btn', kind]}
+  href={href}
+  target={newTab ? '_blank' : undefined}
+  rel={newTab ? 'noopener' : undefined}
+  data-umami-event={event}
+  data-umami-event-from={from}
+><slot />{external && <span aria-hidden="true">↗</span>}{newTab && <span class="vh">(opens in a new tab)</span>}</a>

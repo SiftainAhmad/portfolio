@@ -1,0 +1,27 @@
+---
+// The walkthrough from the auction app: wide on laptops, upright on phones.
+// preload="none": nothing but the poster is downloaded until someone presses play.
+interface Props {
+  from: string;
+}
+const { from } = Astro.props;
+const cuts = [
+  { cls: 'wide', file: 'walkthrough', width: 1920, height: 1080 },
+  { cls: 'upright', file: 'walkthrough-upright', width: 1080, height: 1350 },
+];
+---
+
+{cuts.map((c) => (
+  <video
+    class={`walkthrough ${c.cls}`}
+    src={`/media/${c.file}.mp4`}
+    poster={`/media/${c.file}-poster.jpg`}
+    width={c.width}
+    height={c.height}
+    controls
+    playsinline
+    preload="none"
+    data-from={from}
+    aria-label="Auction Room walkthrough: live bidding, Right to Match, a trade, the Playing 12 and the final ranking"
+  />
+))}

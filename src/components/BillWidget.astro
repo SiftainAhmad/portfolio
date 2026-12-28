@@ -1,0 +1,22 @@
+<div class="widget" id="bill">
+  <div>
+    <h3>Where one LLM bill goes</h3>
+    <p class="hint">Move the sliders. Illustrative list prices: $3 per million fresh input tokens, $0.30 cached input, $15 output.</p>
+    <div class="ctl"><label for="inTok">Prompt size <output id="oIn">4,000 tokens</output></label><input id="inTok" type="range" min="500" max="12000" step="100" value="4000" /></div>
+    <div class="ctl"><label for="cache">Served from cache <output id="oCache">85%</output></label><input id="cache" type="range" min="0" max="100" step="5" value="85" /></div>
+    <div class="ctl"><label for="outTok">Answer length <output id="oOut">600 tokens</output></label><input id="outTok" type="range" min="50" max="1500" step="50" value="600" /></div>
+    <label class="check"><input type="checkbox" id="slim" /> Let code return names, prices and totals instead of the model (about 45% fewer output tokens, in line with what I saw in one system)</label>
+  </div>
+  <div class="bill" aria-live="polite">
+    <div class="total" id="total">$12</div>
+    <div class="per">per 1,000 requests</div>
+    <div class="bar"><span class="b1" id="s1"></span><span class="b2" id="s2"></span><span class="b3" id="s3"></span></div>
+    <div class="legend">
+      <div><span><i class="b1"></i>Fresh input</span><span id="l1">$1.80 · 15%</span></div>
+      <div><span><i class="b2"></i>Cached input</span><span id="l2">$1.02 · 9%</span></div>
+      <div><span><i class="b3"></i>Output</span><span id="l3">$9.00 · 76%</span></div>
+    </div>
+    <p class="hint">At the defaults, output is about 13% of the tokens and roughly three quarters of the bill.</p>
+  </div>
+</div>
+<script src="../scripts/bill.ts"></script>

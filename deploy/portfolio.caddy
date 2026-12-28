@@ -1,0 +1,31 @@
+# Loaded by the Caddy that already runs on the server (see "Extra sites" in ipl-mock-auction).
+# That Caddy sees this folder on the server as /etc/caddy/sites.
+www.siftainahmad.com {
+	redir https://siftainahmad.com{uri} permanent
+}
+
+siftainahmad.com {
+	encode zstd gzip
+	root * /etc/caddy/sites/dist
+
+	redir /work /#work
+	redir /projects /#own
+	redir /resume /SiftainAhmad_Resume.pdf
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://cloud.umami.is https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://*.umami.is https://*.umami.dev; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+	# Built files have a hash in their name, so a new version always has a new address.
+	header /_astro/* Cache-Control "public, max-age=31536000, immutable"
+
+	try_files {path} {path}.html
+	file_server
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

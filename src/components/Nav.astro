@@ -1,0 +1,15 @@
+---
+import { nav, site } from '../data/site';
+import Button from './Button.astro';
+---
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="/">{site.name}</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <Button href={site.resume} event="resume-open" from="nav" kind="ghost">Resume</Button>
+    </nav>
+  </div>
+</header>

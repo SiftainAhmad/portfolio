@@ -1,0 +1,46 @@
+---
+import Button from '../../components/Button.astro';
+import Contact from '../../components/Contact.astro';
+import Base from '../../layouts/Base.astro';
+import { work, type Work } from '../../data/work';
+
+export function getStaticPaths() {
+  return work.map((w, i) => ({ params: { slug: w.slug }, props: { w, next: work[(i + 1) % work.length] } }));
+}
+interface Props { w: Work; next: Work }
+const { w, next } = Astro.props;
+---
+
+<Base title={`${w.name}: ${w.headline} | Siftain Ahmad`} description={`${w.summary} ${w.role}`}>
+  <section class="page-head dark">
+    <div class="wrap">
+      <a class="back" href="/#work">All work</a>
+      <h1>{w.name}</h1>
+      <p class="lead">{w.headline}. {w.kind}, built with the Hyve AI Labs team.</p>
+      <div class="actions">
+        <Button href={w.site} event={`visit-${w.slug}`} from="work-page">Visit {w.siteLabel}</Button>
+      </div>
+      <div class="stats three">
+        {w.results.map((r) => <div><b>{r.value}</b><span>{r.label}</span></div>)}
+      </div>
+    </div>
+  </section>
+  <section data-section={`${w.slug}-details`}>
+    <div class="wrap story">
+      <h2>The problem</h2>
+      <p>{w.problem}</p>
+      <h2>My part</h2>
+      <div>
+        <p>{w.role}</p>
+        <dl class="built">
+          {w.built.map((b) => <div><dt>{b.title}</dt><dd>{b.text}</dd></div>)}
+        </dl>
+      </div>
+      <h2>The code</h2>
+      <p>It belongs to Hyve AI Labs and stays private. I'm happy to talk through how I approached the problem, within what I can share. For code you can read today, see <Button href="/projects/ipl-auction" event="read-auction" from={`work-${w.slug}`} kind="text">Auction Room</Button>, which I built and run myself.</p>
+      <h2>Next</h2>
+      <p><Button href={`/work/${next.slug}`} event={`read-${next.slug}`} from={`work-${w.slug}`} kind="text">{next.name}: {next.headline.toLowerCase().replace('ai ', 'AI ').replace('uae', 'UAE')}</Button></p>
+    </div>
+  </section>
+  <Contact />
+</Base>

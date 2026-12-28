@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+import Button from './Button.astro';
+---
+
+<section class="dark contact" id="contact" data-section="contact">
+  <div class="wrap">
+    <h2>Building with AI and it has to hold up in production? Talk to me.</h2>
+    <p class="sub">I'm open to working with teams and founders who want one person who can own a system from the first sketch to the monthly bill.</p>
+    <div class="actions">
+      {site.email && <Button href={`mailto:${site.email}`} event="email" from="contact">Email me</Button>}
+      <Button href={site.linkedin} event="linkedin" from="contact" kind="ghost">LinkedIn</Button>
+      <Button href={site.github} event="github-profile" from="contact" kind="ghost">GitHub</Button>
+      <Button href={site.resume} event="resume-open" from="contact" kind="ghost">Resume</Button>
+    </div>
+    <p class="where">Based in {site.location} ({site.timeZoneLabel}). I work remotely with a Dubai-based team, 1.5 hours behind me.</p>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+// Cloudflare: visits, countries, referrers, speed. Umami: the same plus named clicks.
+// A tool is only loaded when its ID is set, see .env.example.
+const cloudflare = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+const umami = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+---
+
+{cloudflare && (
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cloudflare })} />
+)}
+{umami && (
+  <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={umami} data-domains="siftainahmad.com" />
+)}

@@ -1,0 +1,66 @@
+---
+import AuctionVideo from '../../components/AuctionVideo.astro';
+import Button from '../../components/Button.astro';
+import Contact from '../../components/Contact.astro';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+
+const features = [
+  ['Right to Match', 'When a player is sold, their old team gets the chance to match the winning bid, as in the real auction.'],
+  ['Trades', 'Two teams agree a deal of players, cash or both. The host approves it, and squads and purses update.'],
+  ['The ranking', 'ChatGPT, Claude and Gemini score every side. Code, not a model, works out the weights and the total.'],
+];
+const choices = [
+  ['One server decides', 'Phones only send what a player wants to do. The server checks it against the rules and tells everyone the result, so nobody can cheat by editing the page.'],
+  ['All or nothing', 'Every action runs on a copy of the auction and is saved in one transaction. A failed action leaves nothing half done, and after a restart the auction resumes, paused, at the same bid.'],
+  ['Built for bad networks', 'Phones lock and signals drop. The app reconnects the moment a phone wakes and spots a dead connection in about nine seconds.'],
+  ['Private by construction', "Each phone receives only its own view. Another team's PIN or draft side is never sent, not even to the host."],
+  ['SQLite, on purpose', 'One file, no extra server, and safe through a crash. It cannot spread across several servers, which this game does not need.'],
+];
+---
+
+<Base
+  title="Auction Room: a live multiplayer IPL-style auction | Siftain Ahmad"
+  description="How I built and run Auction Room, a real-time IPL-style cricket auction game for friends: live bidding, Right to Match, trades and AI ranking. Public code."
+>
+  <section class="page-head dark">
+    <div class="wrap">
+      <a class="back" href="/#own">Home</a>
+      <h1>Auction Room</h1>
+      <p class="lead">A live, IPL-style cricket auction for groups of friends. It began as a game for our own weekend auction. I designed it, built it, and I keep it running.</p>
+      <div class="actions">
+        <Button href={site.auction} event="auction-play" from="auction-page">Play it</Button>
+        <Button href={site.auctionRepo} event="auction-github" from="auction-page" kind="ghost">View code on GitHub</Button>
+      </div>
+      <AuctionVideo from="auction-page" />
+    </div>
+  </section>
+  <section data-section="auction-features">
+    <div class="wrap">
+      <div class="head">
+        <h2>The real rules, on every phone.</h2>
+        <p class="sub">One person creates a room and shares the code. Everyone else picks a team and bids from their own phone.</p>
+      </div>
+      <div class="rules">
+        {features.map(([title, text]) => <div><h3>{title}</h3><p>{text}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="follow" data-section="auction-engineering">
+    <div class="wrap story">
+      <h2>How it's built</h2>
+      <div>
+        <p>Node.js and Express with Socket.IO for live updates, SQLite for storage and a small Preact front end. It runs in Docker behind Caddy, on one small AWS Lightsail server.</p>
+        <dl class="built">
+          {choices.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+        </dl>
+      </div>
+      <h2>How I keep it healthy</h2>
+      <p>Every change goes through a pull request that must pass linting, automated tests and a secret scan. Capacity is load-tested, and capped on purpose at 20 auctions of 20 team owners to keep running costs low. Data is backed up before each deployment.</p>
+      <h2>Read the code</h2>
+      <p>The repository includes the design decisions and their trade-offs, a changelog and the full test suite. <Button href={site.auctionRepo} event="auction-github" from="auction-page-end" kind="text">SiftainAhmad/ipl-mock-auction</Button></p>
+      <p class="note span">An unofficial fan project, not affiliated with the IPL, the BCCI or any franchise.</p>
+    </div>
+  </section>
+  <Contact />
+</Base>
